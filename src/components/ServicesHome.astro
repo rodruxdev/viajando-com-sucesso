@@ -1,0 +1,148 @@
+---
+  const services = [
+    {
+      tittle: "Asesoría Migratoria",
+      info: "Facilitamos tu residencia en Brasil, incluso si eres refugiado o vienes de un país fuera del Mercosur.",
+      link: "/servicios#migracion",
+    },
+    {
+      tittle: "Asesoría Estudiantil",
+      info: "Te ayudamos a acceder a programas gratuitos o ingresar a las mejores universidades de Brasil.",
+      link: "/servicios#estudiantil",
+    },
+    {
+      tittle: "Asesoría Nómadas Digital",
+      info: "Una excelente opción para trabajar remotamente mientras disfrutas la cultura, diversidad y opciones de ocio que Brasil ofrece.",
+      link: "/servicios#nomadas",
+    },
+    {
+      tittle: "Asesoría para viajar con animales",
+      info: "Viaja con tu mascota sin preocupaciones; te guiamos en todos los requisitos necesarios.",
+      link: "/servicios#mascotas",
+    },
+    {
+      tittle: "Pasajes áereas",
+      info: "Encuentra las mejores tarifas en vuelos nacionales e internacionales con nosotros.",
+      link: "/servicios#aereos",
+    },
+    {
+      tittle: "Pasajes terrestres",
+      info: "Explora Sur América y Brasil con nuestras rutas económicas y personalizadas. ¡Viaja fácil y ahorra!",
+      link: "/servicios#terrestres",
+    },
+  ]
+
+---
+
+
+<div class="services-container">
+  <h2>Servicios</h2>
+  <div class="services">
+    {services.map((service)=>(
+      <div class="service">
+       <h3>{service.tittle}</h3>
+       <p>{service.info}</p>
+       <a href={service.link}>Saber más</a>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .service-container {
+    width: 100%;
+  }
+
+  h2 {
+    margin-block: 50px;
+    text-align: center;
+    font-size: 42px;
+    font-weight: 600;
+  }
+
+ .services {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    align-items: center;
+    column-gap: 5%;
+    row-gap: 50px;
+    margin: 5% auto;
+  }
+
+  .service {
+    width: 300px;
+    height: 310px;
+    padding: 10px 30px;
+    border: 2px solid #000;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+  }
+
+  h3 {
+    font-size: 24px;
+    font-weight: 600;
+    text-align: center;
+    margin: 0;
+  }
+
+  a {
+    display: block;
+    width: fit-content;
+    color: #326471;
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  @media (max-width: 1110px) {
+    .services {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 40px;
+    }
+
+    .service {
+      width: 90%;
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 920px) {
+    .services {
+      width: 100%;
+      grid-template-columns: 1fr 1fr;
+      row-gap: 40px;
+      margin-top: 10%;
+      margin-bottom: 50px;
+    }
+
+    h2 {
+      font-size: 32px;
+      margin-block: 50px;
+    }
+
+    h3 {
+      font-size: 22px;
+    }
+
+    a {
+      font-size: 20px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .services {
+      width: 100%;
+      grid-template-columns: 1fr;
+      row-gap: 30px;
+      margin-top: 5%;
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      margin-block: 40px;
+    }
+  }
+</style>

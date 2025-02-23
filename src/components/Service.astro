@@ -1,0 +1,108 @@
+---
+  const {title, imgSrc, imgAlt, id } = Astro.props;
+---
+
+<section id={id}>
+  <div class="service-container">
+    <h3 class="title-mobile">{title}</h3>
+    <div class="service-image">
+      <img src={imgSrc} alt={imgAlt}>
+    </div>
+    <div class="service-text">
+      <h3 class="title-desktop">{title}</h3>
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: 40px 0;
+  }
+
+  .service-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 80px;
+    align-items: center;
+    color: #000;
+  }
+
+  section:nth-child(2n) .service-container{
+    flex-direction: row-reverse;
+  }
+
+  .service-image {
+    width: 30vw;
+    min-width: 210px;
+    max-width: 540px;
+    border-radius: 20px;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 30px;
+  }
+
+  .service-text {
+    width: 50%;
+  }
+
+  h3 {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .title-mobile {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    section {
+      padding: 20px 0;
+    }
+    .service-container {
+      gap: 40px;
+    }
+
+    .service-image {
+      width: 40vw;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .service-container {
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .service-image {
+      width: 60vw;
+    }
+
+    .service-text {
+      width: 100%;
+    }
+
+    h3 {
+      font-size: 26px;
+      text-align: center;
+    }
+
+    section:nth-child(2n) .service-container {
+      flex-direction: column;
+    }
+
+    .title-mobile {
+      display: block;
+    }
+
+    .title-desktop {
+      display: none;
+    }
+  }
+</style>

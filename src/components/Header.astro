@@ -1,0 +1,176 @@
+<!-- TODO add logic to hide and show on scroll -->
+<header>
+  <div class="header-content">
+    <a href="/" class="home-link">
+      <h1>Emigrando<br>con éxito</h1>
+    </a>
+    <nav class="desktop-nav">
+      <ul>
+        <li><a href="/#about">Quienes somos</a></li>
+        <li><a href="/servicios">Servicios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="burger-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav">
+    <ul>
+      <li><a href="/#about">Quienes somos</a></li>
+      <li><a href="/servicios">Servicios</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+function toggleMenu() {
+    const mobileNav = document.querySelector('#mobile-nav');
+    mobileNav?.classList?.toggle('open');
+  }
+
+  document?.querySelector('.burger-menu')?.addEventListener('click', toggleMenu);
+</script>
+
+<style>
+  header {
+    width: 100%;
+    max-height: 250px;
+    padding: 4% 10%;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+    position: absolute;
+    top: 0;
+    z-index: 99;
+  }
+
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: 48px;
+    line-height: 54px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+  }
+
+  a {
+    text-decoration: none;
+    color: #fff;
+  }
+
+  .desktop-nav ul {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 60px;
+    color: #fff;
+    list-style-type: none;
+  }
+
+  .desktop-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 20px;
+    border-top: 1px #fff solid;
+    padding-top: 12px;
+    transform: translateY(8px);
+    display: block;
+    transition: ease-in-out 0.1s;
+    cursor: pointer;
+  }
+
+  .desktop-nav a:hover {
+    transform: scale(1.1);
+  }
+
+  .home-link, .home-link:hover {
+    border: none;
+    padding: 0;
+    transform: none;
+  }
+
+  .burger-menu {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  .burger-menu span {
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+  }
+
+  .mobile-nav {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.9);
+    position: absolute;
+    top: 80%;
+    width: 60%;
+    right: 0;
+    padding: 20px 0;
+  }
+
+  .mobile-nav.open {
+    display: flex;
+  }
+
+  .mobile-nav ul {
+    width: 70%;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .mobile-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 20px;
+    padding: 15px 0;
+    display: block;
+    border-bottom: 1px #fff solid;
+  }
+
+  .mobile-nav li:last-child a {
+    border-bottom: none;
+  }
+
+  @media (max-width: 1024px) {
+    header {
+      padding: 2% 5%;
+    }
+
+    h1 {
+      font-size: 36px;
+      line-height: 40px;
+    }
+
+    .desktop-nav ul {
+      gap: 30px;
+    }
+
+    .desktop-nav a {
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .desktop-nav {
+      display: none;
+    }
+
+    .burger-menu {
+      display: flex;
+    }
+  }
+</style>

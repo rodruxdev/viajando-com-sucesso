@@ -1,0 +1,123 @@
+---
+import keisy from '../assets/keisy.webp'
+---
+
+<div class="about-container" id="about">
+  <h2 class="title-mobile">Quiénes somos</h2>
+  <div class="about-image">
+    <img src={keisy.src} alt="">
+  </div>
+  <div class="about-text">
+    <h2 class="title-desktop">Quiénes somos</h2>
+    <p>
+      Somos una pequeña empresa creada por una ex refugiada y actual inmigrante en Brasil. Buscamos brindar todo el soporte y ayuda necesaria para que las personas y sus familiares puedan tener una óptima transición migratoria, contando con los mejores recursos, información actualizada y con una atención humana y de calidad.
+    </p>
+    <div class="about-mission-vision">
+      <div class="about-mission">
+        <h4>Misión:</h4>
+        <p>Ser fuente de información, facilitar procesos y entender al migrante desde todos sus aspectos.</p>
+      </div>
+      <div class="about-vision">
+        <h4>Visión:</h4>
+        <p>Trabajar con perseverancia, honestidad y calidad, para que los migrantes seas simbolo de éxito.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .about-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 100px;
+    align-items: center;
+    padding: 70px 10% 0 10%;
+    background-color: #326471;
+    color: #fff;
+  }
+
+  .about-image {
+    width: 30vw;
+    min-width: 250px;
+    max-width: 600px;
+    border-radius: 30px;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .about-text {
+    width: 60%;
+  }
+
+  .about-mission-vision {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .about-mission, .about-vision {
+    width: 45%;
+  }
+
+  .title-mobile {
+    display: none;
+    margin: 0;
+  }
+
+  h2 {
+    font-size: 48px;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  h4 {
+    font-size: 20px;
+    margin-top: 50px;
+    margin-bottom: 5px;
+  }
+
+  @media (max-width: 768px) {
+    .about-container {
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .about-image {
+      width: 60%;
+      margin: 0 auto;
+    }
+
+    .about-text {
+      width: 100%;
+    }
+
+    .about-mission-vision {
+      flex-direction: column;
+    }
+
+    .about-mission, .about-vision {
+      width: 100%;
+    }
+
+    .title-mobile {
+      display: block;
+    }
+
+    .title-desktop {
+      display: none;
+    }
+
+    h2 {
+      font-size: 32px;
+    }
+
+    h4 {
+      font-size: 18px;
+    }
+  }
+</style>
