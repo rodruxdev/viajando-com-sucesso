@@ -1,0 +1,62 @@
+---
+/**
+ * SiteMeta Component
+ *
+ * @description Component to handle site metadata and essential head elements
+ */
+interface Props {
+  /**
+   * The title of the page
+   */
+  title: string
+  /**
+   * The subtitle of the page
+   */
+  subtitle: string
+  /**
+   * The description of the page
+   */
+  description: string
+  /**
+   * The SEO description of the page
+   */
+  seoDescription: string
+  /**
+   * The URL of the page
+   */
+  url: string
+  /**
+   * The image path for social sharing
+   */
+  image: string
+}
+
+const { title, description, seoDescription, url, image, subtitle = 'Emigrando con Éxito' } = Astro.props
+---
+
+<!-- Open Graph Meta Tags (Facebook, LinkedIn, etc.) -->
+<meta property="og:title" content={`${title} - ${subtitle}`} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta property="og:url" content={url} />
+<meta property="og:type" content="website" />
+
+<!-- Twitter Card Meta Tags -->
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={`${title} - ${subtitle}`} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+
+<!-- Google Meta Tags -->
+<meta itemprop="name" content={`${title} - ${subtitle}`} />
+<meta itemprop="description" content={description} />
+<meta itemprop="image" content={image} />
+
+<!-- Additional SEO Tags -->
+<meta name="description" content={seoDescription} />
+<meta
+  name="keywords"
+  content="emigrar a Brasil, asesoría migratoria, viajes con mascotas, estudios en Brasil, nomadismo digital"
+/>
+<meta name="author" content="Emigrando con Éxito" />
+<title>{`${title} - ${subtitle}`}</title>

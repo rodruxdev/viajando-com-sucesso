@@ -1,0 +1,131 @@
+---
+import Layout from '@layouts/Layout.astro'
+import { Card, Pagination } from 'accessible-astro-components'
+import type { PaginateFunction, Page, MarkdownInstance } from 'astro'
+
+type Frontmatter = {
+  title: string
+  description: string
+  image: {
+    url: string
+    alt: string
+  }
+}
+
+interface Post {
+  title: string
+  description: string
+  image: {
+    url: string
+    alt: string
+  } | null
+  url: string
+  slug: string
+  idx: number
+}
+
+interface Props {
+  page: Page<Post>
+}
+
+export async function getStaticPaths({ paginate }: { paginate: PaginateFunction }) {
+  function extractMeta(fileContent: string, frontmatter: any) {
+    // If frontmatter exists, use it
+    if (frontmatter && (frontmatter.title || frontmatter.description || frontmatter.image)) {
+      return {
+        title: frontmatter.title || '',
+        description: frontmatter.description || '',
+        image: frontmatter.image || null,
+      }
+    }
+    // Otherwise, extract from content
+    const lines = fileContent.split('\n').filter(Boolean)
+    const title = lines[0] || ''
+    // Find first non-title, non-empty line as description
+    let description = ''
+    for (let i = 1; i < lines.length; i++) {
+      if (lines[i].trim() !== '') {
+        description = lines[i].trim()
+        break
+      }
+    }
+
+    return { title, description, image: null }
+  }
+
+  const postModules = import.meta.glob<MarkdownInstance<Frontmatter>>('./posts/*.md', { eager: true })
+  const posts = Object.entries(postModules).map(([filePath, mod], idx) => {
+    const frontmatter = mod.frontmatter || {}
+    const rawContent = mod.rawContent?.() || ''
+    const { title, description, image } = extractMeta(rawContent, frontmatter)
+
+    // Generate a slug from the filename
+    const slug =
+      filePath
+        ?.split('/')
+        .pop()
+        ?.replace(/\.(md|mdx)$/, '') || ''
+
+    return {
+      title,
+      description,
+      image,
+      url: `/blog/posts/${slug}`,
+      slug,
+      idx,
+    }
+  })
+  // Sort by filename (or add date to frontmatter for better sorting)
+  posts.sort((a, b) => a.slug.localeCompare(b.slug))
+  return paginate(posts, { pageSize: 4 })
+}
+
+const { page } = Astro.props as Props
+---
+
+<Layout title="Blog" description="Artículos y guías para emigrar con éxito a Brasil.">
+  <section class="mx-auto mt-24 mb-12 flex max-w-7xl flex-col items-center px-4 md:mt-56">
+    <h1 class="text-center text-5xl leading-16 font-semibold text-[#326471] md:text-7xl md:leading-36">
+      Blog - Emigrando con Éxito
+    </h1>
+    <p class="w-3/4 text-center">
+      Explora nuestros artículos y guías para emprender tu viaje a Brasil. Desde consejos prácticos hasta experiencias
+      reales, te ayudamos a prepararte para tu nuevo hogar.
+    </p>
+  </section>
+  <section class="my-12 px-4">
+    <div class="mx-auto max-w-7xl">
+      <ul class="my-3 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          page.data.map((post) => (
+            <li class="">
+              <Card
+                imageComponent={post.image?.url}
+                url={post.url}
+                title={post.title}
+                class="hover:border-[#326471]! hover:text-[#326471]"
+              >
+                {post.description}
+              </Card>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        page.total > 6 && (
+          <div class="mt-12 grid place-content-center">
+            <Pagination
+              firstPage={page.url.prev ? '/blog' : null}
+              previousPage={page.url.prev ? page.url.prev : null}
+              nextPage={page.url.next ? page.url.next : null}
+              lastPage={page.url.next ? `/blog/${Math.ceil(page.total / page.size)}` : null}
+              currentPage={`${page.currentPage}`}
+              totalPages={`${Math.ceil(page.total / page.size)}`}
+              ariaLabel="Blog pagination"
+            />
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Layout>

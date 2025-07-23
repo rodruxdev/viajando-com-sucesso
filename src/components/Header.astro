@@ -1,17 +1,17 @@
 ---
-import logo from '../assets/logo-white.png';
+import logo from '../assets/logo-white.png'
 ---
 
-<!-- TODO add logic to hide and show on scroll -->
-<header>
+<header id="header">
   <div class="header-content">
     <a href="/" class="home-link">
-      <img src={logo.src} alt="Emigrando con éxito"/>
+      <img src={logo.src} alt="Emigrando con éxito" />
     </a>
     <nav class="desktop-nav">
       <ul>
         <li><a href="/#about">Quienes somos</a></li>
         <li><a href="/servicios">Servicios</a></li>
+        <li><a href="/blog">Blog</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
     </nav>
@@ -25,29 +25,72 @@ import logo from '../assets/logo-white.png';
     <ul>
       <li><a href="/#about">Quienes somos</a></li>
       <li><a href="/servicios">Servicios</a></li>
+      <li><a href="/blog">Blog</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
   </nav>
 </header>
 
 <script>
-function toggleMenu() {
-    const mobileNav = document.querySelector('#mobile-nav');
-    mobileNav?.classList?.toggle('open');
+  function toggleMenu() {
+    const mobileNav = document.querySelector('#mobile-nav')
+    mobileNav?.classList?.toggle('open')
   }
 
-  document?.querySelector('.burger-menu')?.addEventListener('click', toggleMenu);
+  // Scroll-based header show/hide functionality
+  let lastScrollTop = 0
+
+  function handleScroll() {
+    const header = document.querySelector('#header')
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop
+
+    // Show header when scrolling up, hide when scrolling down
+    if (scrollTop > lastScrollTop && scrollTop > 100) {
+      // Scrolling down and past initial 100px
+      header?.classList.add('header-hidden')
+    } else if (scrollTop < lastScrollTop) {
+      // Scrolling up
+      header?.classList.remove('header-hidden')
+    }
+
+    // Always show header at the very top
+    if (scrollTop <= 100) {
+      header?.classList.remove('header-hidden')
+    }
+
+    lastScrollTop = scrollTop
+  }
+
+  // Throttle scroll events for better performance
+  let ticking = false
+  function throttledScroll() {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        handleScroll()
+        ticking = false
+      })
+      ticking = true
+    }
+  }
+
+  document?.querySelector('.burger-menu')?.addEventListener('click', toggleMenu)
+  window.addEventListener('scroll', throttledScroll)
 </script>
 
 <style>
   header {
-    width: 100%;
-    max-height: 250px;
-    padding: 1% 6%;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
-    position: absolute;
+    position: fixed;
     top: 0;
     z-index: 99;
+    transition: transform 0.3s ease-in-out;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+    padding: 1% 6%;
+    width: 100%;
+    max-height: 250px;
+  }
+
+  header.header-hidden {
+    transform: translateY(-100%);
   }
 
   .header-content {
@@ -57,51 +100,52 @@ function toggleMenu() {
   }
 
   h1 {
+    margin: 0;
+    color: #fff;
+    font-weight: 600;
     font-size: 48px;
     line-height: 54px;
-    font-weight: 600;
-    color: #fff;
-    margin: 0;
   }
 
   a {
-    text-decoration: none;
     color: #fff;
+    text-decoration: none;
   }
 
   .desktop-nav ul {
-    margin: 0;
-    padding: 0;
     display: flex;
     gap: 60px;
+    margin: 0;
+    padding: 0;
     color: #fff;
     list-style-type: none;
   }
 
   .desktop-nav a {
-    color: #fff;
-    text-decoration: none;
-    font-size: 20px;
-    border-top: 1px #fff solid;
-    padding-top: 12px;
-    transform: translateY(8px);
     display: block;
+    transform: translateY(8px);
     transition: ease-in-out 0.1s;
     cursor: pointer;
+    border-top: 1px #fff solid;
+    padding-top: 12px;
+    color: #fff;
+    font-size: 20px;
+    text-decoration: none;
   }
 
   .desktop-nav a:hover {
     transform: scale(1.1);
   }
 
-  .home-link, .home-link:hover {
+  .home-link,
+  .home-link:hover {
+    display: block;
+    transform: none;
+    cursor: pointer;
     border: none;
     padding: 0;
-    transform: none;
-    display: block;
-    width: 300px;
     aspect-ratio: 16 / 9;
-    cursor: pointer;
+    width: 300px;
   }
 
   .home-link img {
@@ -118,21 +162,21 @@ function toggleMenu() {
   }
 
   .burger-menu span {
+    background-color: #fff;
     width: 25px;
     height: 3px;
-    background-color: #fff;
   }
 
   .mobile-nav {
     display: none;
+    position: absolute;
+    top: 80%;
+    right: 0;
     flex-direction: column;
     align-items: center;
     background-color: rgba(0, 0, 0, 0.9);
-    position: absolute;
-    top: 80%;
-    width: 60%;
-    right: 0;
     padding: 20px 0;
+    width: 60%;
   }
 
   .mobile-nav.open {
@@ -140,19 +184,19 @@ function toggleMenu() {
   }
 
   .mobile-nav ul {
+    margin: 0;
+    padding: 0;
     width: 70%;
     list-style-type: none;
-    padding: 0;
-    margin: 0;
   }
 
   .mobile-nav a {
-    color: #fff;
-    text-decoration: none;
-    font-size: 20px;
-    padding: 15px 0;
     display: block;
     border-bottom: 1px #fff solid;
+    padding: 15px 0;
+    color: #fff;
+    font-size: 20px;
+    text-decoration: none;
   }
 
   .mobile-nav li:last-child a {
@@ -187,9 +231,10 @@ function toggleMenu() {
       display: flex;
     }
 
-    .home-link, .home-link:hover {
-      width: 150px;
+    .home-link,
+    .home-link:hover {
       aspect-ratio: 16 / 9;
+      width: 150px;
     }
   }
 </style>

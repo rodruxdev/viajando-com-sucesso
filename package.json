@@ -1,7 +1,7 @@
 {
   "name": "emigrando-con-exito-br",
   "type": "module",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -9,10 +9,32 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.1.1",
-    "astro-icon": "^1.1.5"
+    "@astrojs/mdx": "^4.3.0",
+    "@astrojs/partytown": "^2.1.4",
+    "@eslint/eslintrc": "^3.3.1",
+    "@eslint/js": "^9.27.0",
+    "@iconify-json/lucide": "^1.2.44",
+    "@iconify-json/mdi": "^1.2.3",
+    "@typescript-eslint/eslint-plugin": "^8.32.1",
+    "@typescript-eslint/parser": "^8.32.1",
+    "astro": "^5.8.0",
+    "astro-compress": "^2.3.8",
+    "astro-eslint-parser": "^1.2.2",
+    "astro-icon": "^1.1.5",
+    "eslint": "^9.27.0",
+    "eslint-plugin-astro": "^1.3.1",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "globals": "^16.1.0",
+    "prettier": "^3.5.3",
+    "prettier-plugin-astro": "^0.14.1",
+    "prettier-plugin-css-order": "^2.1.2",
+    "prettier-plugin-tailwindcss": "^0.6.11",
+    "sanitize-html": "^2.17.0",
+    "svgo": "^3.3.2",
+    "tailwindcss": "^4.1.7"
   },
   "devDependencies": {
-    "@iconify-json/mdi": "^1.2.3"
+    "@tailwindcss/vite": "^4.1.7",
+    "accessible-astro-components": "^4.1.1"
   }
 }

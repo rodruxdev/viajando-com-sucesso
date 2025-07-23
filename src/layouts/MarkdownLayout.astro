@@ -1,0 +1,193 @@
+---
+import Layout from './Layout.astro'
+import { Icon } from 'astro-icon/components'
+
+const { frontmatter } = Astro.props
+---
+
+<Layout title={frontmatter.title}>
+  <article class="mx-auto mt-24 mb-12 flex max-w-6xl flex-col items-center px-4 sm:mt-56">
+    <header class="markdown-header">
+      <h1 class="max-w-4xl text-center text-4xl leading-14 font-semibold text-[#326471] md:text-5xl md:leading-20">
+        {frontmatter.title}
+      </h1>
+      {
+        frontmatter.image?.url && (
+          <img src={frontmatter.image.url} alt={frontmatter.image.alt || ''} class="markdown-image" />
+        )
+      }
+    </header>
+    <div class="markdown-content">
+      <slot />
+    </div>
+    <a
+      href="https://wa.me/5554991638562?text=%C2%A1Hola!%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20sus%20servicios%20y%20asesor%C3%ADa%20para%20emigrar%20a%20Brasil.%20"
+      target="_blank"
+      class="markdown-cta"
+    >
+      Contáctanos
+    </a>
+    <a href="/blog" class="markdown-back-btn"><Icon name="mdi:arrow-left" /><span>Volver al Blog</span></a>
+  </article>
+
+  <style>
+    .markdown-header {
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .markdown-image {
+      margin: 0 auto;
+      box-shadow: 0 2px 8px 0 rgba(50, 100, 113, 0.1);
+      border-radius: 8px;
+      max-width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+    }
+    :global(.markdown-content) {
+      color: #222;
+      font-size: 1.15rem;
+      line-height: 1.7;
+    }
+    :global(.markdown-content h1),
+    :global(.markdown-content h2),
+    :global(.markdown-content h3),
+    :global(.markdown-content h4) {
+      margin-top: 2.2rem;
+      margin-bottom: 1.1rem;
+      color: #326471;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    :global(.markdown-content h1) {
+      font-size: 2.2rem;
+    }
+    :global(.markdown-content h2) {
+      font-size: 1.7rem;
+    }
+    :global(.markdown-content h3) {
+      font-size: 1.3rem;
+    }
+    :global(.markdown-content h4) {
+      font-size: 1.1rem;
+    }
+    :global(.markdown-content p) {
+      margin: 1.1rem 0;
+    }
+    :global(.markdown-content ul),
+    :global(.markdown-content ol) {
+      margin: 1.2rem 0 1.2rem 2.2rem;
+      padding: 0;
+    }
+    :global(.markdown-content ul) {
+      list-style: disc inside;
+    }
+    :global(.markdown-content ol) {
+      list-style: decimal inside;
+    }
+    :global(.markdown-content li) {
+      margin-bottom: 0.6rem;
+      font-size: 1.08rem;
+    }
+    :global(.markdown-content blockquote) {
+      margin: 1.5rem 0;
+      border-left: 4px solid #326471;
+      border-radius: 6px;
+      background: #f6fafd;
+      padding: 1rem 1.5rem;
+      color: #326471;
+      font-style: italic;
+    }
+    :global(.markdown-content code) {
+      border-radius: 4px;
+      background: #f3f3f3;
+      padding: 0.2em 0.4em;
+      color: #d6336c;
+      font-size: 0.98em;
+    }
+    :global(.markdown-content pre) {
+      margin: 1.5rem 0;
+      border-radius: 8px;
+      background: #f3f3f3;
+      padding: 1em;
+      overflow-x: auto;
+      color: #222;
+    }
+    :global(.markdown-content table) {
+      margin: 1.5rem 0;
+      border-collapse: collapse;
+      width: 100%;
+    }
+    :global(.markdown-content th),
+    :global(.markdown-content td) {
+      border: 1px solid #e0e0e0;
+      padding: 0.6em 1em;
+      text-align: left;
+    }
+    :global(.markdown-content th) {
+      background: #f6fafd;
+      color: #326471;
+    }
+    :global(.markdown-content img) {
+      display: block;
+      margin: 1.2rem 0;
+      margin-right: auto;
+      margin-left: auto;
+      border-radius: 8px;
+      max-width: 100%;
+    }
+    .markdown-cta {
+      display: block;
+      transition: ease-in-out 0.1s;
+      margin: 2.5rem auto 0 auto;
+      border-radius: 5px;
+      background-color: #326471;
+      padding: 15px 25px;
+      width: fit-content;
+      color: #fff;
+      font-size: 20px;
+      text-align: center;
+      text-decoration: underline;
+    }
+    .markdown-cta:hover {
+      transform: scale(1.1);
+    }
+    @media (max-width: 600px) {
+      .markdown-title {
+        font-size: 2rem;
+      }
+      .markdown-cta {
+        padding: 10px 15px;
+        font-size: 18px;
+      }
+      .markdown-back-btn {
+        padding: 8px 12px;
+        font-size: 16px;
+      }
+    }
+    .markdown-back-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition:
+        background 0.15s,
+        color 0.15s,
+        border-color 0.15s,
+        transform 0.1s;
+      margin: 0.6rem auto 0 auto;
+      box-shadow: none;
+      border-radius: 5px;
+      background: transparent;
+      padding: 10px 18px;
+      width: fit-content;
+      color: #326471;
+      font-weight: 500;
+      font-size: 18px;
+      text-align: center;
+      text-decoration: underline;
+    }
+    .markdown-back-btn:hover {
+      transform: scale(1.04);
+      color: #326471;
+    }
+  </style>
+</Layout>
