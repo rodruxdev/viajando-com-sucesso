@@ -1,156 +1,163 @@
 ---
-import Service from '../components/Service.astro';
-import Layout from '../layouts/Layout.astro';
-import advice from '../assets/advice.webp';
-import student from '../assets/student.webp';
-import nomad from '../assets/nomad.webp';
-import cat from '../assets/cat.webp';
-import airplane from '../assets/airplane.webp';
-import bus from '../assets/bus.webp';
+import Service from '../components/Service.astro'
+import Layout from '../layouts/Layout.astro'
+import advice from '../assets/advice.webp'
+import student from '../assets/student.webp'
+import nomad from '../assets/nomad.webp'
+import cat from '../assets/cat.webp'
+import airplane from '../assets/airplane.webp'
+import bus from '../assets/bus.webp'
 ---
 
 <Layout>
   <main>
-    <Service title="Asesoría Migratoria" imgSrc={advice.src} imgAlt="" id="migracion">
+    <Service title="Voe mais longe gastando menos" imgSrc={airplane.src} imgAlt="" id="passagens-aereas">
       <p>
-        Proveemos toda la información de documentación y trámites necesarios para que al llegar a Brasil puedas tramitar tu residencia sin ningún inconveniente. Especialmente si vienes por refugio o tu país natal no pertenece al tratado del Mercosur. Hacemos que tu tiempo e inversión en migrar a Brasil, valgan totalmente la pena.
+        Seja um final de semana no Brasil ou aquela viagem internacional dos sonhos, nós ajudamos você a encontrar os
+        melhores preços em passagens aéreas.
       </p>
-      <p class="paragraph-before-list">
-        La asesoría cuenta con los siguientes pasos:
-      </p>
-      <ul>
-        <li>
-          <p>Reconocimiento de la situación actual.</p>
-        </li>
-        <li>
-          <p>Programación de videollamada para informaciones y sanar dudas.</p>
-        </li>
-        <li>
-          <p>Seguimiento durante tu viaje.</p>
-        </li>
-      </ul>
-      <p class="paragraph-before-list">
-        Inversión:
-      </p>
-      <ul>
-        <li>
-          <p>20$ dólares</p>
-        </li>
-      </ul>
-      <a href="https://wa.me/5554991638562?text=%C2%A1Hola%2C%20Keisy!%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20la%20asesor%C3%ADa%20migratoria.%20" target="_blank">Agenda tu asesoria</a>
-    </Service>
-    <Service title="Asesoría estudiantil" imgSrc={student.src} imgAlt="" id="estudiantil">
       <p>
-        ¿Quieres estudiar en Brasil? Brasil cuenta con diversos programas a los cuales podrás acceder para estudiar gratuitamente dependiendo de cuál sea tu país natal. Además, también puedes optar por ingresar a las mejores universidades públicas y privadas aprobando los exámenes de ingreso como lo son el ENEM y los vestibulares de cada universidad.
-      </p>
-      <p>Te ayudamos en todo el proceso, te damos las mejores opciones y brindamos atención para que migres a la ciudad y universidad de tu preferencia, de forma sencilla y sin complicaciones.</p>
-      <p class="paragraph-before-list">
-        La asesoría cuenta con los siguientes pasos:
+        Aqui, você não compra só a passagem: você ganha segurança, apoio em cada etapa e a tranquilidade de saber que
+        sua viagem está em boas mãos.
       </p>
       <ul>
         <li>
-          <p>Reconocimiento de la situación actual.</p>
+          <p>Ofertas exclusivas em voos nacionais e internacionais</p>
         </li>
         <li>
-          <p>Programación de videollamada para informaciones y sanar dudas.</p>
+          <p>Atendimento humanizado e suporte antes e durante a viagem</p>
         </li>
         <li>
-          <p>Seguimiento durante todo el proceso de ingreso a la universidad.</p>
+          <p>Orientação completa para evitar imprevistos</p>
         </li>
       </ul>
-      <p class="paragraph-before-list">
-        Inversión:
-      </p>
-      <ul>
-        <li>
-          <p>100$ dólares</p>
-        </li>
-      </ul>
-      <a href="https://wa.me/5554991638562?text=%C2%A1Hola%2C%20Keisy!%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20la%20asesor%C3%ADa%20estudiantil.%20" target="_blank">Agenda tu asesoria</a>
-    </Service>
-    <Service title="Asesoría para nómadas digitales" imgSrc={nomad.src} imgAlt="" id="nomadas">
-      <p>
-        Brasil ofrece visa para nómada digital, lo cual, agiliza el proceso para obtener la residencia y poder disfrutar de todas las ventajas y beneficios con las que cuenta Brasil. Hay muchos países, como Bolivia, Venezuela, República Dominicana, Guatemala, entre otros, que son descartados a la hora de las empresas internacionales contratar a los residentes de dichos países, sin embargo, Brasil es uno de los países preferidos para la contratación internacional. Nosotros te ayudamos en todo tu proceso, en la solicitud y paso a paso para que llegues aquí con tu visa de nómada digital listo para solicitar tu residencia.
-      </p>
-      <p class="paragraph-before-list">
-        La asesoría cuenta con los siguientes pasos.
-      </p>
-      <ul>
-        <li>
-          <p>Reconocimiento y evaluación de la situación actual.</p>
-        </li>
-        <li>
-          <p>Programación de videollamada para informaciones y sanar dudas.</p>
-        </li>
-        <li>
-          <p>Seguimiento durante todo el proceso de visa y entrada al país.</p>
-        </li>
-      </ul>
-      <p class="paragraph-before-list">
-        Inversión:
-      </p>
-      <ul>
-        <li>
-          <p>100$ dólares</p>
-        </li>
-      </ul>
-      <a href="https://wa.me/5554991638562?text=%C2%A1Hola%2C%20Keisy!%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20la%20asesor%C3%ADa%20para%20n%C3%B3madas%20digitales.%20" target="_blank">Agenda tu asesoria</a>
-    </Service>
-    <Service title="Asesoría para viajar con mascotas" imgSrc={cat.src} imgAlt="" id="mascotas">
-      <p>
-        Las mascotas son parte de nuestra familia y es fundamental que sepas todos los requisitos que necesitarás para viajar con ellos sin ningún problema, sea que viajes en vuelo internacional, nacional o por frontera. En cualquiera de estos casos, te podremos asesorar. Las mascotas válidas para esta asesoría y proceso<span class="underlined">son únicamente gatos y perros</span>. Cualquier otro animal viajará como IMPORTACIÓN y EXPORTACIÓN, por eso el trámite es totalmente diferente.
-      </p>
-      <p class="paragraph-before-list">son únicamente gatos y perros
-        La asesoría cuenta con los siguientes pasos:
-      </p>
-      <ul>
-        <li>
-          <p>Reconocimiento de la situación actual.</p>
-        </li>
-        <li>
-          <p>Programación de videollamada para informaciones y sanar dudas.</p>
-        </li>
-        <li>
-          <p>Seguimiento durante todo el proceso de viaje con la mascota.</p>
-        </li>
-      </ul>
-      <p class="paragraph-before-list">
-        Inversión:
-      </p>
-      <ul>
-        <li>
-          <p>20$ dólares</p>
-        </li>
-      </ul>
-      <a href="https://wa.me/5554991638562?text=%C2%A1Hola%2C%20Keisy!%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20la%20asesor%C3%ADa%20para%20viajar%20con%20mascotas%20hacia%20Brasil.%20" target="_blank">Agenda tu asesoria</a>
-    </Service>
-    <Service title="Venta de pasajes aéreos" imgSrc={airplane.src} imgAlt="" id="aereos">
-      <p>
-        En Emigrando con Éxito a Brasil, contamos con los mejores costos en pasajes nacionales (dentro de Brasil) y también internacionales. Por eso, no dudes en cotizar con nosotros todo tu viaje. Recordando que, además de vender pasajes, tenemos toda la información que necesitarás para viajar con toda seguridad y con los documentos que necesitarás.
-      </p>
-      <a href="https://wa.me/5554991638562?text=%C2%A1Hola%2C%20Keisy!%20Me%20gustar%C3%ADa%20saber%20sobre%20precios%20para%20viajar%20a%20Brasil.%20Por%20favor%2C%20dame%20precios%3A%20%0A-%20Ciudad%20de%20origen%3A%20%0A-%20Ciudad%20de%20destino%3A%20%0A-%20Cantidad%20de%20personas%0A-%20Fecha%20estimada"
-        target="_blank"
+      <a
+        href="https://wa.me/5554991638562?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20passagens%20a%C3%A9reas."
+        target="_blank">Garanta sua passagem</a
       >
-        Cotiza tu pasaje
-      </a>
     </Service>
-    <Service title="Pasajes terrestres" imgSrc={bus.src} imgAlt="" id="terrestres">
+
+    <Service title="Sua viagem por terra começa aqui" imgSrc={bus.src} imgAlt="" id="passagens-terrestres">
       <p>
-        Viaja por toda Sur América y dentro de todo Brasil con los mejores precios y rutas para que ahorres en tiempo y dinero. En Emigrando con Éxito, evaluamos la ruta que deseas, te traemos las mejores opciones y sugerencias de nuevas rutas para que puedas viajar mucho mejor.
+        Descubra paisagens incríveis e viva experiências únicas viajando por todo o Brasil e América do Sul de forma
+        prática e acessível.
       </p>
-      <a href="https://wa.me/5554991638562?text=%C2%A1Hola%2C%20Keisy!%20Me%20gustar%C3%ADa%20saber%20sobre%20precios%20para%20viajar%20a%20Brasil.%20Por%20favor%2C%20dame%20precios%3A%20%0A-%20Ciudad%20de%20origen%3A%20%0A-%20Ciudad%20de%20destino%3A%20%0A-%20Cantidad%20de%20personas%0A-%20Fecha%20estimada"
-        target="_blank"
+      <p>Nós cuidamos da pesquisa de rotas, preços e conexões para que você aproveite a jornada sem preocupações.</p>
+      <ul>
+        <li>
+          <p>Viaje gastando menos</p>
+        </li>
+        <li>
+          <p>Conforto e tranquilidade em cada trajeto</p>
+        </li>
+        <li>
+          <p>Roteiros pensados para tornar sua experiência ainda melhor</p>
+        </li>
+      </ul>
+      <a
+        href="https://wa.me/5554991638562?text=Ol%C3%A1!%20Quero%20uma%20cota%C3%A7%C3%A3o%20de%20passagem%20terrestre."
+        target="_blank">Garanta sua passagem</a
       >
-        Cotiza tu pasaje
-      </a>
+    </Service>
+
+    <Service title="Seu pet também merece viajar sem stress" imgSrc={cat.src} imgAlt="" id="assessoria-animais">
+      <p>Eles fazem parte da família e nós sabemos o quanto é importante que viagem com segurança e conforto.</p>
+      <p>
+        Com nossa assessoria especializada para cães e gatos, você recebe toda a orientação necessária para cumprir as
+        exigências de voos nacionais, internacionais ou viagens por fronteira — sem dores de cabeça.
+      </p>
+      <p class="paragraph-before-list">Como funciona nossa assessoria:</p>
+      <ul>
+        <li>
+          <p>Analisamos o caso do seu pet</p>
+        </li>
+        <li>
+          <p>Fazemos uma videochamada para orientar e tirar dúvidas</p>
+        </li>
+        <li>
+          <p>Acompanhamos cada passo até a hora da viagem</p>
+        </li>
+      </ul>
+      <a
+        href="https://wa.me/5554991638562?text=Ol%C3%A1!%20Quero%20cuidar%20da%20viagem%20do%20meu%20pet."
+        target="_blank">Quero cuidar da viagem do meu pet</a
+      >
+    </Service>
+
+    <Service title="Pacotes sob medida para você" imgSrc={advice.src} imgAlt="" id="pacotes-turisticos">
+      <p>Cada viajante tem seu estilo — e nós criamos o pacote perfeito para o seu.</p>
+      <p>
+        Seja para relaxar, se aventurar ou conhecer novos lugares, nossos pacotes incluem voos, hospedagem e passeios
+        que combinam com você.
+      </p>
+      <ul>
+        <li>
+          <p>Personalização total do roteiro</p>
+        </li>
+        <li>
+          <p>Suporte antes e durante a viagem</p>
+        </li>
+        <li>
+          <p>Vantagens exclusivas em cada destino</p>
+        </li>
+      </ul>
+      <a
+        href="https://wa.me/5554991638562?text=Ol%C3%A1!%20Gostaria%20de%20uma%20cota%C3%A7%C3%A3o%20de%20pacote%20personalizado."
+        target="_blank">Peça sua cotação personalizada</a
+      >
+    </Service>
+
+    <Service title="Embarque em uma nova aventura" imgSrc={nomad.src} imgAlt="" id="cruzeiros">
+      <p>
+        Imagine acordar cada dia em um destino diferente, sem precisar trocar de hotel ou se preocupar com
+        deslocamentos.
+      </p>
+      <p>Nos nossos cruzeiros, você vive momentos de relaxamento, diversão e descobertas em alto-mar.</p>
+      <ul>
+        <li>
+          <p>Conforto e praticidade em toda a viagem</p>
+        </li>
+        <li>
+          <p>Gastronomia, shows e lazer inclusos</p>
+        </li>
+        <li>
+          <p>Destinos imperdíveis no mundo.</p>
+        </li>
+      </ul>
+      <a href="https://wa.me/5554991638562?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20um%20cruzeiro." target="_blank"
+        >Reserve seu cruzeiro agora</a
+      >
+    </Service>
+
+    <Service title="Aluguel de carros sob medida" imgSrc={student.src} imgAlt="" id="aluguel-veiculos">
+      <p>Cada viagem pede um carro diferente — e nós ajudamos você a escolher o ideal.</p>
+      <p>
+        De compactos econômicos a SUVs confortáveis, oferecemos opções que se adaptam ao seu estilo de viagem e ao seu
+        orçamento.
+      </p>
+      <ul>
+        <li>
+          <p>Escolha entre diversas categorias de veículos</p>
+        </li>
+        <li>
+          <p>Pegue e devolva na cidade de sua preferença</p>
+        </li>
+        <li>
+          <p>Viaje sem depender de transporte público ou aplicativos</p>
+        </li>
+      </ul>
+      <a
+        href="https://wa.me/5554991638562?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20uma%20cota%C3%A7%C3%A3o%20de%20ve%C3%ADculo."
+        target="_blank">Solicitar cotação de veículo</a
+      >
     </Service>
   </main>
 </Layout>
 
 <style>
   main {
-    width: 100%;
     padding: 250px 10% 0 10%;
+    width: 100%;
   }
 
   ul {
@@ -167,16 +174,16 @@ import bus from '../assets/bus.webp';
   }
 
   a {
-    width: fit-content;
     display: block;
-    padding: 15px 25px;
-    background-color: #326471;
-    color: #fff;
-    text-decoration: underline;
-    margin-top: 20px;
     transition: ease-in-out 0.1s;
-    font-size: 20px;
+    margin-top: 20px;
     border-radius: 5px;
+    background-color: #326471;
+    padding: 15px 25px;
+    width: fit-content;
+    color: #fff;
+    font-size: 20px;
+    text-decoration: underline;
   }
 
   a:hover {
@@ -206,8 +213,8 @@ import bus from '../assets/bus.webp';
 
   @media (max-width: 480px) {
     a {
-      font-size: 18px;
       padding: 10px 15px;
+      font-size: 18px;
     }
   }
 </style>
