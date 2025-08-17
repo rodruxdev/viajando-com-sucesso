@@ -2,40 +2,51 @@
 import { Icon } from 'astro-icon/components'
 ---
 
-<footer id="contacto">
-  <h2>Contacto</h2>
+<footer id="contato">
+  <h2>Contato</h2>
   <div class="footer-contact-container">
-    <div><a href="https://api.whatsapp.com/send?phone=+5554991638562&text=Hola!%20Vengo%20de%20la%20p%C3%A1gina%20web%20y%20me%20gustar%C3%ADa%20tener%20m%C3%A1s%20informaci%C3%B3n" target="_blank">
-      <Icon name="mdi:whatsapp" class="footer-icon"/>
-      <span>+55(54)99163-8562</span></a></div>
-    <div><a href="https://www.instagram.com/emigrandoconexitobr/" target="_blank">
-      <Icon name="mdi:instagram" class="footer-icon"/>
-      <span>@emigrandoconexitobr</span></a></div>
-    <div><a href="mailto:contato@emigrandoconexito.com.br" target="_blank">
-      <Icon name="mdi:email-outline" class="footer-icon"/>
-      <span>contato@emigrandoconexito.com.br</span></a></div>
+    <div>
+      <a
+        href="https://api.whatsapp.com/send?phone=+5554991638562&text=Hola!%20Vengo%20de%20la%20p%C3%A1gina%20web%20y%20me%20gustar%C3%ADa%20tener%20m%C3%A1s%20informaci%C3%B3n"
+        target="_blank"
+      >
+        <Icon name="mdi:whatsapp" class="footer-icon" />
+        <span>+55(54)99163-8562</span></a
+      >
+    </div>
+    <div>
+      <a href="https://www.instagram.com/viajandocomsucesso_/" target="_blank">
+        <Icon name="mdi:instagram" class="footer-icon" />
+        <span>@viajandocomsucesso_</span></a
+      >
+    </div>
+    <div>
+      <a href="mailto:contato@viajandocomsucesso.com.br" target="_blank">
+        <Icon name="mdi:email-outline" class="footer-icon" />
+        <span>contato@viajandocomsucesso.com.br</span></a
+      >
+    </div>
   </div>
 </footer>
 
 <style>
   footer {
     background-color: #326471;
-    color: #fff;
     padding: 20px 10% 50px 10%;
-
+    color: #fff;
   }
 
   h2 {
-    font-size: 48px;
     margin-bottom: 40px;
+    font-size: 48px;
     text-align: center;
   }
 
   .footer-contact-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
     gap: 20px;
-    justify-items: center ;
   }
 
   a {
@@ -43,11 +54,14 @@ import { Icon } from 'astro-icon/components'
     align-items: center;
     gap: 10px;
     color: #fff;
-    text-decoration: none;
     font-size: 20px;
+    text-decoration: none;
   }
 
-  [data-icon="mdi:whatsapp"], [data-icon="mdi:instagram"], [data-icon="mdi:email-outline"] {
+  [data-icon='mdi:whatsapp'],
+  [data-icon='mdi:instagram'],
+  [data-icon='mdi:email-outline'] {
+    flex-shrink: 0;
     font-size: 32px;
   }
 
@@ -60,7 +74,9 @@ import { Icon } from 'astro-icon/components'
       font-size: 14px;
     }
 
-    [data-icon="mdi:whatsapp"], [data-icon="mdi:instagram"], [data-icon="mdi:email-outline"] {
+    [data-icon='mdi:whatsapp'],
+    [data-icon='mdi:instagram'],
+    [data-icon='mdi:email-outline'] {
       font-size: 24px;
     }
   }
@@ -79,7 +95,9 @@ import { Icon } from 'astro-icon/components'
       font-size: 16px;
     }
 
-    [data-icon="mdi:whatsapp"], [data-icon="mdi:instagram"], [data-icon="mdi:email-outline"] {
+    [data-icon='mdi:whatsapp'],
+    [data-icon='mdi:instagram'],
+    [data-icon='mdi:email-outline'] {
       font-size: 28px;
     }
   }
@@ -97,7 +115,9 @@ import { Icon } from 'astro-icon/components'
       font-size: 14px;
     }
 
-    [data-icon="mdi:whatsapp"], [data-icon="mdi:instagram"], [data-icon="mdi:email-outline"] {
+    [data-icon='mdi:whatsapp'],
+    [data-icon='mdi:instagram'],
+    [data-icon='mdi:email-outline'] {
       font-size: 24px;
     }
   }

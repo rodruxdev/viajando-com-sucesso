@@ -1,136 +1,146 @@
 ---
-import background from '../assets/background.webp';
+import background from '../assets/background.webp'
 ---
+
 <div class="hero">
-	<div class="hero-image">
-		<div class="hero-extra"></div>
-		<img src={background.src} alt="">
-	</div>
-	<div class="hero-text">
-		<h1>Asesoría migratoria en Latinoamérica</h1>
-		<p class="text-desktop">Convertimos la migración en un<br>proceso bonito y fácil. Te ayudamos<br>a viajar en Latinoamérica con todo<br>lo que necesitas a la palma de tu<br>mano.</p>
-		<p class="text-mobile">Convertimos la migración en un proceso bonito y fácil. Te ayudamos a viajar en Latinoamérica con todo lo que necesitas a la palma de tu mano</p>
-		<a href="https://api.whatsapp.com/send?phone=+5554991638562&text=Hola!%20Vengo%20de%20la%20p%C3%A1gina%20web%20y%20me%20gustar%C3%ADa%20tener%20m%C3%A1s%20informaci%C3%B3n" target="_blank">Contactanos</a>
-	</div>
+  <div class="hero-image">
+    <div class="hero-extra"></div>
+    <img src={background.src} alt="" />
+  </div>
+  <div class="hero-text">
+    <h1>Viajar ficou muito mais fácil</h1>
+    <p class="text-desktop">
+      Você merece uma viagem sem estresse, com os melhores<br /> preços e roteiros feitos sob medida. Nós cuidamos de cada<br
+      />detalhe para que você só precise fazer uma coisa:<br /> viver momentos incríveis.
+    </p>
+    <p class="text-mobile">
+      Você merece uma viagem sem estresse, com os melhores preços e roteiros feitos sob medida. Nós cuidamos de cada
+      detalhe para que você só precise fazer uma coisa: viver momentos incríveis.
+    </p>
+    <a
+      href="https://api.whatsapp.com/send?phone=+5554991638562&text=Hola!%20Vengo%20de%20la%20p%C3%A1gina%20web%20y%20me%20gustar%C3%ADa%20tener%20m%C3%A1s%20informaci%C3%B3n"
+      target="_blank">Fale conosco</a
+    >
+  </div>
 </div>
 
 <style>
-	.hero {
-		width: 100%;
-		height: 90vh;
-		min-height: 700px;
-		position: relative;
-	}
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 90vh;
+    min-height: 700px;
+  }
 
-	.hero-image {
-		width: 100%;
-		height: 100%;
-		position: absolute;
-		overflow: hidden;
-		z-index: -99;
-	}
+  .hero-image {
+    position: absolute;
+    z-index: -99;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
 
-	.hero-extra {
-		width: 100%;
-		height: 100%;
-		background-color: rgba(0, 0, 0, 0.6);
-		position: absolute;
-		top: 0;
-		z-index: 1;
-	}
+  .hero-extra {
+    position: absolute;
+    top: 0;
+    z-index: 1;
+    background-color: rgba(0, 0, 0, 0.6);
+    width: 100%;
+    height: 100%;
+  }
 
-	img {
-		width: 100%;
-		object-fit: contain;
-		position: absolute;
-		top: 0;
-	}
+  img {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    object-fit: contain;
+  }
 
-	.hero-text {
-		width: 100%;
-		height: calc(100% - 40px);
-		position: absolute;
-		top: 0;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		padding-left: 10%;
-		color: #fff;
-		margin-top: 40px;
-	}
+  .hero-text {
+    display: flex;
+    position: absolute;
+    top: 0;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 40px;
+    padding-left: 10%;
+    width: 100%;
+    height: calc(100% - 40px);
+    color: #fff;
+  }
 
-	h1 {
-		margin-bottom: 20px;
-		font-size: 38px;
+  h1 {
+    margin-bottom: 20px;
     font-weight: 700;
-	}
+    font-size: 38px;
+  }
 
-	p{
-		margin: 0;
-		font-size: 24px;
+  p {
+    margin: 0;
     font-weight: 700;
-	}
+    font-size: 24px;
+  }
 
-	a {
-		margin-top: 30px;
-		width: fit-content;
-		display: block;
-		padding: 20px;
-		background-color: #326471;
-		color: #fff;
-		font-size: 28px;
-		font-weight: 500;
-		border-radius: 10px;
-		text-decoration: underline;
-		cursor: pointer;
-	}
+  a {
+    display: block;
+    cursor: pointer;
+    margin-top: 30px;
+    border-radius: 10px;
+    background-color: #326471;
+    padding: 20px;
+    width: fit-content;
+    color: #fff;
+    font-weight: 500;
+    font-size: 28px;
+    text-decoration: underline;
+  }
 
-	.text-mobile {
-		display: none;
-	}
+  .text-mobile {
+    display: none;
+  }
 
-	@media (max-width: 1100px) {
-		img {
-			width: 100%;
-			height: 100%;
-			object-fit: cover;
-		}
-	}
+  @media (max-width: 1100px) {
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
 
-	@media (max-width: 768px) {
-		.hero {
-			height: 70vh;
-			min-height: 400px;
-		}
+  @media (max-width: 768px) {
+    .hero {
+      height: 85vh;
+      min-height: 400px;
+    }
 
-		.hero-text {
-			padding: 0 5%;
-		}
+    .hero-text {
+      padding: 0 5%;
+    }
 
-		h1 {
-			font-size: 28px;
-		}
+    h1 {
+      font-size: 28px;
+    }
 
-		p {
-			font-size: 20px;
-		}
-	}
+    p {
+      font-size: 20px;
+    }
+  }
 
-	@media (max-width: 600px) {
-		a {
-			font-size: 20px;
-			padding: auto;
-			margin-inline: auto;
-		}
-	}
+  @media (max-width: 600px) {
+    a {
+      margin-inline: auto;
+      padding: auto;
+      font-size: 20px;
+    }
+  }
 
-	@media (max-width: 400px) {
-		.text-mobile {
-			display: block;
-		}
+  @media (max-width: 400px) {
+    .text-mobile {
+      display: block;
+    }
 
-		.text-desktop {
-			display: none;
-		}
-	}
+    .text-desktop {
+      display: none;
+    }
+  }
 </style>

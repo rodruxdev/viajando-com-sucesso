@@ -1,25 +1,35 @@
 ---
-import keisy from '../assets/keisy.webp'
+import keisy from '../assets/keisy.jpg'
 ---
 
 <div class="about-container" id="about">
   <h2 class="title-mobile">Quiénes somos</h2>
   <div class="about-image">
-    <img src={keisy.src} alt="">
+    <img src={keisy.src} alt="" />
   </div>
   <div class="about-text">
-    <h2 class="title-desktop">Quiénes somos</h2>
+    <h2 class="title-desktop">Quem somos</h2>
     <p>
-      Somos una pequeña empresa creada por una ex refugiada y actual inmigrante en Brasil. Buscamos brindar todo el soporte y ayuda necesaria para que las personas y sus familiares puedan tener una óptima transición migratoria, contando con los mejores recursos, información actualizada y con una atención humana y de calidad.
+      Viajar transforma vidas — e foi com essa ideia que nasceu a Viajando com Sucesso. Nossa história começou ajudando
+      migrantes a realizarem seus sonhos no Brasil e hoje seguimos levando pessoas a viver experiências únicas em
+      qualquer lugar do mundo.
+    </p>
+    <p>
+      Mais do que vender passagens, nosso propósito é simplificar sua jornada: desde a escolha do destino até os
+      pequenos detalhes que fazem toda a diferença. Com carinho, organização e transparência, criamos roteiros que unem
+      economia, segurança e momentos inesquecíveis.
     </p>
     <div class="about-mission-vision">
       <div class="about-mission">
-        <h4>Misión:</h4>
-        <p>Ser fuente de información, facilitar procesos y entender al migrante desde todos sus aspectos.</p>
+        <h4>Missão</h4>
+        <p>Tornar cada viagem uma experiência única, leve e memorável.</p>
       </div>
       <div class="about-vision">
-        <h4>Visión:</h4>
-        <p>Trabajar con perseverancia, honestidad y calidad, para que los migrantes seas simbolo de éxito.</p>
+        <h4>Visão</h4>
+        <p>
+          Ser referência em confiança e qualidade, oferecendo sempre a melhor experiência para cada cliente que viaja
+          com a gente.
+        </p>
       </div>
     </div>
   </div>
@@ -29,20 +39,20 @@ import keisy from '../assets/keisy.webp'
   .about-container {
     display: flex;
     justify-content: space-around;
-    gap: 100px;
     align-items: center;
-    padding: 70px 10% 0 10%;
+    gap: 100px;
     background-color: #326471;
+    padding: 70px 10% 0 10%;
     color: #fff;
   }
 
   .about-image {
+    border-radius: 30px;
+    aspect-ratio: 3 / 4;
     width: 30vw;
     min-width: 250px;
     max-width: 600px;
-    border-radius: 30px;
     overflow: hidden;
-    aspect-ratio: 3 / 4;
   }
 
   img {
@@ -60,7 +70,8 @@ import keisy from '../assets/keisy.webp'
     justify-content: space-between;
   }
 
-  .about-mission, .about-vision {
+  .about-mission,
+  .about-vision {
     width: 45%;
   }
 
@@ -70,15 +81,15 @@ import keisy from '../assets/keisy.webp'
   }
 
   h2 {
-    font-size: 48px;
     margin-bottom: 40px;
+    font-size: 48px;
     text-align: center;
   }
 
   h4 {
-    font-size: 20px;
     margin-top: 50px;
     margin-bottom: 5px;
+    font-size: 20px;
   }
 
   @media (max-width: 768px) {
@@ -88,8 +99,8 @@ import keisy from '../assets/keisy.webp'
     }
 
     .about-image {
-      width: 60%;
       margin: 0 auto;
+      width: 60%;
     }
 
     .about-text {
@@ -100,7 +111,8 @@ import keisy from '../assets/keisy.webp'
       flex-direction: column;
     }
 
-    .about-mission, .about-vision {
+    .about-mission,
+    .about-vision {
       width: 100%;
     }
 
