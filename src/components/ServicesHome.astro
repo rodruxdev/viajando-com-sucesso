@@ -1,50 +1,50 @@
 ---
-  const services = [
-    {
-      tittle: "Asesoría Migratoria",
-      info: "Facilitamos tu residencia en Brasil, incluso si eres refugiado o vienes de un país fuera del Mercosur.",
-      link: "/servicios#migracion",
-    },
-    {
-      tittle: "Asesoría Estudiantil",
-      info: "Te ayudamos a acceder a programas gratuitos o ingresar a las mejores universidades de Brasil.",
-      link: "/servicios#estudiantil",
-    },
-    {
-      tittle: "Asesoría Nómadas Digital",
-      info: "Una excelente opción para trabajar remotamente mientras disfrutas la cultura, diversidad y opciones de ocio que Brasil ofrece.",
-      link: "/servicios#nomadas",
-    },
-    {
-      tittle: "Asesoría para viajar con animales",
-      info: "Viaja con tu mascota sin preocupaciones; te guiamos en todos los requisitos necesarios.",
-      link: "/servicios#mascotas",
-    },
-    {
-      tittle: "Pasajes áereas",
-      info: "Encuentra las mejores tarifas en vuelos nacionales e internacionales con nosotros.",
-      link: "/servicios#aereos",
-    },
-    {
-      tittle: "Pasajes terrestres",
-      info: "Explora Sur América y Brasil con nuestras rutas económicas y personalizadas. ¡Viaja fácil y ahorra!",
-      link: "/servicios#terrestres",
-    },
-  ]
-
+const services = [
+  {
+    tittle: 'Passagens aéreas',
+    info: 'Voe mais longe e gaste menos. Encontre ofertas imperdíveis em destinos nacionais e internacionais.',
+    link: '/servicios#passagens-aereas',
+  },
+  {
+    tittle: 'Passagens terrestres',
+    info: 'Viaje pelas paisagens mais incríveis do Brasil e da América do Sul com conforto e economia.',
+    link: '/servicios#passagens-terrestres',
+  },
+  {
+    tittle: 'Assessoria para viajar com animais',
+    info: 'Viaje com seu pet sem preocupações; a gente orienta em todos os requisitos necessários.',
+    link: '/servicios#assessoria-animais',
+  },
+  {
+    tittle: 'Pacotes turísticos',
+    info: 'Transforme suas férias em momentos inesquecíveis com pacotes completos e experiências únicas.',
+    link: '/servicios#pacotes-turisticos',
+  },
+  {
+    tittle: 'Cruzeiros',
+    info: 'O mar te espera! Conheça novos destinos com todo o luxo e comodidade de um cruzeiro.',
+    link: '/servicios#cruzeiros',
+  },
+  {
+    tittle: 'Aluguel de veículos',
+    info: 'Mais liberdade, mais experiências. Escolha o carro perfeito e viva sua viagem sem limites.',
+    link: '/servicios#aluguel-veiculos',
+  },
+]
 ---
 
-
 <div class="services-container">
-  <h2>Servicios</h2>
+  <h2>Serviços</h2>
   <div class="services">
-    {services.map((service)=>(
-      <div class="service">
-       <h3>{service.tittle}</h3>
-       <p>{service.info}</p>
-       <a href={service.link}>Saber más</a>
-      </div>
-    ))}
+    {
+      services.map((service) => (
+        <div class="service">
+          <h3>{service.tittle}</h3>
+          <p>{service.info}</p>
+          <a href={service.link}>Saiba mais</a>
+        </div>
+      ))
+    }
   </div>
 </div>
 
@@ -55,46 +55,47 @@
 
   h2 {
     margin-block: 50px;
-    text-align: center;
-    font-size: 42px;
     font-weight: 600;
+    font-size: 42px;
+    text-align: center;
   }
 
- .services {
-    width: 100%;
+  .services {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    justify-items: center;
-    align-items: center;
     column-gap: 5%;
     row-gap: 50px;
+    align-items: center;
+    justify-items: center;
     margin: 5% auto;
+    width: 100%;
   }
 
   .service {
-    width: 300px;
-    height: 310px;
-    padding: 10px 30px;
-    border: 2px solid #000;
-    border-radius: 15px;
     display: flex;
     flex-direction: column;
     justify-content: space-around;
+    border: 2px solid #000;
+    border-radius: 15px;
+    padding: 10px 30px;
+    width: 300px;
+    height: 310px;
   }
 
   h3 {
-    font-size: 24px;
-    font-weight: 600;
-    text-align: center;
     margin: 0;
+    font-weight: 600;
+    font-size: 24px;
+    text-align: center;
   }
 
   a {
     display: block;
     width: fit-content;
     color: #326471;
-    font-size: 20px;
     font-weight: 500;
+    font-size: 20px;
+    text-decoration: underline;
   }
 
   @media (max-width: 1110px) {
@@ -104,23 +105,23 @@
     }
 
     .service {
-      width: 90%;
       margin: 0 auto;
+      width: 90%;
     }
   }
 
   @media (max-width: 920px) {
     .services {
-      width: 100%;
       grid-template-columns: 1fr 1fr;
       row-gap: 40px;
       margin-top: 10%;
       margin-bottom: 50px;
+      width: 100%;
     }
 
     h2 {
-      font-size: 32px;
       margin-block: 50px;
+      font-size: 32px;
     }
 
     h3 {
@@ -134,11 +135,11 @@
 
   @media (max-width: 600px) {
     .services {
-      width: 100%;
       grid-template-columns: 1fr;
       row-gap: 30px;
       margin-top: 5%;
       margin-bottom: 40px;
+      width: 100%;
     }
 
     h2 {
